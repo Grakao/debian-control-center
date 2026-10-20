@@ -196,7 +196,7 @@ class MainWindow(QMainWindow):
         btn_gparted.setIcon(QIcon.fromTheme("gparted"))
         btn_gparted.clicked.connect(lambda: run_polkit_command("gparted"))
 
-        btn_sysd = QPushButton("Gerenciador de Serviços")
+        btn_sysd = QPushButton("Gerenciador de Serviços do systemd")
         btn_sysd.setIcon(QIcon.fromTheme("io.github.plrigaux.sysd-manager"))
         btn_sysd.clicked.connect(self.open_sysd_manager)
 
