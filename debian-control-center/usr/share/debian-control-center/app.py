@@ -151,9 +151,9 @@ class MainWindow(QMainWindow):
         btn_users.setIcon(QIcon.fromTheme("debian-security"))
         btn_users.clicked.connect(lambda: subprocess.Popen(["lxqt-admin-user"]))
 
-        btn_aptupgrade = QPushButton("Atualizar Softwares e Drivers")
-        btn_aptupgrade.setIcon(QIcon.fromTheme("simple-apt-update"))
-        btn_aptupgrade.clicked.connect(lambda: subprocess.Popen(["simple-apt-update"]))
+        btn_aptupgrade = QPushButton("APT - Atualizar Softwares e Drivers")
+        btn_aptupgrade.setIcon(QIcon.fromTheme("debian-emblem-black"))
+        btn_aptupgrade.clicked.connect(self.confirm_upgrade)
 
         btn_aptclean = QPushButton("APT - Limpar o Cache de Pacotes")
         btn_aptclean.setIcon(QIcon.fromTheme("debian-emblem-black"))
@@ -317,7 +317,7 @@ class MainWindow(QMainWindow):
             run_terminal_command("apt fix-broken", "apt --fix-broken install -y")
 
     def confirm_upgrade(self):
-        if ask_question(self, "Confirmar", "Atualizar todos os pacotes?"):
+        if ask_question(self, "Confirmar", "Esta ação atualizará todos os pacotes de software e de drivers. Continuar?"):
             run_terminal_command("apt update && sudo apt full-upgrade -y", "apt update && sudo apt full-upgrade -y")
 
     # ---- .deb viewer ----
