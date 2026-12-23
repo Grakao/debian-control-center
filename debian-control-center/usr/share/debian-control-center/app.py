@@ -318,7 +318,7 @@ class MainWindow(QMainWindow):
 
     def confirm_upgrade(self):
         if ask_question(self, "Confirmar", "Esta ação atualizará todos os pacotes de software e de drivers. Continuar?"):
-            run_terminal_command("apt update && sudo apt full-upgrade -y", "apt update && sudo apt full-upgrade -y")
+            run_terminal_command("apt update && sudo apt full-upgrade", "apt update && sudo apt full-upgrade")
 
     # ---- .deb viewer ----
 
